@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Church Counter 2</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- PDF Library -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      defer
+    ></script>
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Church Counter</h1>
+        <p>Attendance Management System</p>
+        <span>Version 1.8</span>
+      </header>
+
+      <!-- SERVICE DATE -->
+      <section class="panel">
+        <h2>Service Date</h2>
+        <input type="date" id="serviceDate" />
+      </section>
+
+      <!-- GENERAL ATTENDANCE -->
+      <section class="panel">
+        <h2>General Attendance</h2>
+
+        <div class="total-box">
+          <h3>Total Attendance</h3>
+          <div id="totalAttendance">0</div>
+        </div>
+
+        <div class="counter-grid">
+          <div class="counter-card men-card" data-key="men">
+            <h3>Men</h3>
+            <div class="count" id="men">0</div>
+            <button class="undo-btn" data-key="men">↶ Undo −1</button>
+          </div>
+
+          <div class="counter-card women-card" data-key="women">
+            <h3>Women</h3>
+            <div class="count" id="women">0</div>
+            <button class="undo-btn" data-key="women">↶ Undo −1</button>
+          </div>
+
+          <div class="counter-card children-card" data-key="children">
+            <h3>Children</h3>
+            <div class="count" id="children">0</div>
+            <button class="undo-btn" data-key="children">↶ Undo −1</button>
+          </div>
+
+          <div class="counter-card visitors-card" data-key="visitors">
+            <h3>Visitors</h3>
+            <div class="count" id="visitors">0</div>
+            <button class="undo-btn" data-key="visitors">↶ Undo −1</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNION ATTENDANCE -->
+      <section class="panel">
+        <h2>Communion Attendance</h2>
+
+        <div class="total-box communion-total-box">
+          <h3>Total Communion</h3>
+          <div id="totalCommunion">0</div>
+        </div>
+
+        <div class="counter-grid">
+          <div class="counter-card communion-men-card" data-key="communionMen">
+            <h3>Men</h3>
+            <div class="count" id="communionMen">0</div>
+            <button class="undo-btn" data-key="communionMen">↶ Undo −1</button>
+          </div>
+
+          <div
+            class="counter-card communion-women-card"
+            data-key="communionWomen"
+          >
+            <h3>Women</h3>
+            <div class="count" id="communionWomen">0</div>
+            <button class="undo-btn" data-key="communionWomen">
+              ↶ Undo −1
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESET -->
+      <section class="panel">
+        <button id="resetBtn">Reset Counters</button>
+      </section>
+
+      <!-- SERVICE REPORT -->
+      <section class="panel">
+        <h2>Service Report</h2>
+
+        <div id="report"></div>
+
+        <button id="pdfReportBtn" class="pdf-btn">Download PDF Report</button>
+
+        <button id="saveReportBtn">Save Report</button>
+      </section>
+
+      <!-- REPORT HISTORY -->
+      <section class="panel">
+        <h2>Saved Reports</h2>
+        <div id="historyList"></div>
+      </section>
+
+      <!-- DAILY STATISTICS -->
+      <section class="panel">
+        <h2>Attendance Statistics</h2>
+        <canvas id="attendanceChart"></canvas>
+      </section>
+
+      <!-- MONTHLY STATISTICS -->
+      <section class="panel">
+        <h2>Monthly Attendance Statistics</h2>
+
+        <label for="monthlyYear">Select Year</label>
+        <input type="number" id="monthlyYear" min="2000" max="2100" />
+
+        <div class="statistics-chart">
+          <canvas id="monthlyAttendanceChart"></canvas>
+        </div>
+      </section>
+
+      <!-- YEARLY STATISTICS -->
+      <section class="panel">
+        <h2>Yearly Attendance Statistics</h2>
+
+        <div class="statistics-chart">
+          <canvas id="yearlyAttendanceChart"></canvas>
+        </div>
+      </section>
+
+      <!-- BACKUP AND RESTORE -->
+      <section class="panel">
+        <h2>Backup and Restore</h2>
+
+        <button id="exportBtn">Export Backup</button>
+
+        <button id="importBtn">Import Backup</button>
+
+        <input type="file" id="backupFile" accept=".json" hidden />
+      </section>
+
+      <footer>
+        <p>Church Counter 2.0</p>
+        <p>Attendance Management System</p>
+      </footer>
+    </div>
+  </body>
+</html>
