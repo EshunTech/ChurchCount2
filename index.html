@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Church Counter 2</title>
 
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="icon" type="image/png" href="icon-192.png" />
+
+    <link rel="apple-touch-icon" href="icon-192.png" />
+
+    <meta name="theme-color" content="#0b1f4d" />
+
     <link rel="stylesheet" href="style.css" />
 
     <!-- Chart.js -->
@@ -163,5 +171,16 @@
         <p>Attendance Management System</p>
       </footer>
     </div>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Church Counter 2.0 is ready offline"))
+      .catch(error => console.log("Service Worker error:", error));
+  });
+}
+</script>
+ 
   </body>
 </html>
