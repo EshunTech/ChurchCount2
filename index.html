@@ -171,16 +171,16 @@
         <p>Attendance Management System</p>
       </footer>
     </div>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Church Counter 2.0 is ready offline"))
-      .catch(error => console.log("Service Worker error:", error));
-  });
-}
-</script>
- 
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./service-worker.js")
+            .then(() => console.log("Church Counter 2.0 is ready offline"))
+            .catch((error) => console.log("Service Worker error:", error));
+        });
+      }
+    </script>
   </body>
 </html>
